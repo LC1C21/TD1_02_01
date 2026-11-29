@@ -1,134 +1,85 @@
 #pragma once
 
-// ボスの攻撃種類
-enum AttackType
-{
-	ATTACK_RUSH,
-	ATTACK_NONE,
-	ATTACK_BEAM,
-	ATTACK_BALL,
-	ATTACK_WAVE
-};
+#include "BossAttack.h"
 
-// ボス待機状態
+// ボスの行動状態
 enum BossState
 {
-	WAIT,           // 画面外で待機
-	ATTACK,         // 攻撃中
-	ENTER,          // 画面内に登場
-	IDLE,           // 画面内を移動
-	RETURN_EYE,     // 眼球が中央に戻る
-	EXIT_PREPARE,   // 少し下に下がる
-	EXIT            // 上方向に退場
+    WAIT,
+    ATTACK,
+    ENTER,
+    IDLE,
+    RETURN_EYE,
+    EXIT_PREPARE,
+    EXIT
 };
 
 class Boss
 {
 public:
+    Boss();
+    ~Boss();
 
-	Boss();
-	~Boss();
-	// ボスの初期化
-	void Initialize();
-	// ボスの攻撃受けた時(演出)
-	void BossDamage();
-	// プレイヤーの座標を受け取ってボスを更新する
-	void Update(float playerX, float playerY);
-	// ボスを描画する
-	void Draw();
+    void Initialize();
+    void Update(float playerX, float playerY);
+    void Draw();
+    // 攻撃開始
+    void StartAttack(AttackType type);
 
-	// テストプレイ用の関数ですあとで消すよ
-	void TakeDamage(int damage);
+    void TakeDamage(int damage);
+
+    // デバッグ用：ボスの状態と座標を取得
+    int GetState() const { return state; }
+    float GetX() const { return x; }
+    float GetY() const { return bossY; }
 
 private:
+    // ボス本体の座標
+    float x;
+    float bossY;
 
-	// ボス本体の中心座標
-	float x;
-	/*int y;*/
+    // 眼球の座標と追尾速度
+    float eyeX;
+    float eyeY;
+    float eyeSpeed;
 
-	// 眼球の座標
-	float eyeX;
-	float eyeY;
-	// 眼球がプレイヤーを追いかける速度
-	float eyeSpeed;
+    // HP
+    int hp;
+    int maxHp;
 
-	// ボスの体力
-	int hp;
-	// ボスの最大HP
-	int maxHp;
+    // ダメージ演出
+    int damageTimer;
+    int damageDuration;
+    int amplitude;
 
-	// -------------------------
-	// ダメージ関連
-	// -------------------------
-	int damageTimer;
-	int damageDuration;
-	int amplitude;
+    float shakeX;
+    float shakeY;
+    bool isBlink;
 
-	// シェイク
-	float shakeX;
-	float shakeY;
+    // ボスの行動状態
+    BossState state;
 
-	// 点滅
-	bool isBlink;
+    int stateTimer;
+    int idleDuration;
 
-	// -------------------------
-	// 攻撃関連
-	// -------------------------
+    // イージング用
+    float easingTimer;
+    float startY;
+    float endY;
 
-	// 現在の攻撃種類
-	AttackType attackType;
+    // 画面内移動用
+    float moveTime;
+    float moveSpeed;
+    float moveRange;
 
-	// 攻撃経過時間
-	int attackTimer;
+    // 行動開始管理
+    bool isStarted;
+    int preLKey;
 
-	// 攻撃中かどうか
-	bool isAttacking;
+    // 行動状態の更新
+    void UpdateState();
 
-	// 攻撃処理
-	void UpdateAttack();
-
-	// 攻撃描画
-	void DrawAttack();
-
-	// -------------------------
-	// ボスの行動管理
-	// -------------------------
-
-	// 現在の行動状態
-	BossState state;
-
-	// ボス本体のY座標
-	float bossY;
-
-	// 行動時間管理
-	int stateTimer;
-
-	// 画面内にいる時間
-	int idleDuration;
-
-	// イージング用
-	float easingTimer;
-	float startY;
-	float endY;
-
-	// 画面内移動用
-	float moveTime;
-	float moveSpeed;
-	float moveRange;
-
-	//デバック用あとで消す
-	// ボスの行動を開始したか
-	bool isStarted;
-	// Lキーの前フレームの状態
-	int preLKey;
-
-	//// ボスの状態更新
-	//void UpdateState(float playerX, float playerY);
-
-	//// ボスの状態更新
-	void UpdateState();
-
-	// イージング関数
-	float EaseInBack(float t);
+    // 攻撃管理クラス
+    BossAttack attack;
 
 };

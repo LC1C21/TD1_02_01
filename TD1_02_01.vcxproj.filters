@@ -20,6 +20,12 @@
     <Filter Include="CPPファイル">
       <UniqueIdentifier>{0761430d-7b29-4965-8318-cfe21114e167}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ヘッダーファイル\BossAttackFire">
+      <UniqueIdentifier>{28ed80f3-149a-4ea8-8a22-473c26d7b151}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CPPファイル\BossAttackFire">
+      <UniqueIdentifier>{fd5d6556-7cc9-4845-91a1-c0619e2c9bba}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="C:\KamataEngine\Adapter\Novice.cpp">
@@ -39,6 +45,9 @@
     </ClCompile>
     <ClCompile Include="BossAttack.cpp">
       <Filter>CPPファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Rush.cpp">
+      <Filter>CPPファイル\BossAttackFire</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -137,6 +146,9 @@
     </ClInclude>
     <ClInclude Include="BossAttack.h">
       <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Rush.h">
+      <Filter>ヘッダーファイル\BossAttackFire</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -1,5 +1,7 @@
 #include <Novice.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include "Player.h"
 #include "Boss.h"
 
@@ -11,6 +13,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 
 	// ライブラリの初期化
 	Novice::Initialize(kWindowTitle, 1440, 900);
+
+	// 乱数を初期化する
+	srand((unsigned int)time(NULL));
 
 	// キー入力結果を受け取る箱
 	char keys[256] = { 0 };
@@ -43,9 +48,21 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			boss.TakeDamage(10);
 		}
 
+		// Pキーを押した瞬間にRush攻撃を開始
+		if (keys[DIK_P] && !preKeys[DIK_P])
+		{
+			boss.StartAttack(ATTACK_RUSH);
+		}
+
 		// ボスの更新
 		// プレイヤーの座標をボスに渡す
 		boss.Update(player.GetX(), player.GetY());
+
+		
+		// デバッグ表示
+		Novice::ScreenPrintf(10, 10, "Boss State: %d", boss.GetState());
+		Novice::ScreenPrintf(10, 30, "Boss X: %.2f", boss.GetX());
+		Novice::ScreenPrintf(10, 50, "Boss Y: %.2f", boss.GetY());
 
 		///
 		/// ↑更新処理ここまで
