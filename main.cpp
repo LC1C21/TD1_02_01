@@ -12,7 +12,7 @@ const char kWindowTitle[] = "1247_PPPPPPPP";
 
 struct WindowsSize
 {
-	int x;
+	int x;   
 	int y;  
 };
 
