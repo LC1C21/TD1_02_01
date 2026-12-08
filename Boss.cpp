@@ -687,6 +687,11 @@ void Boss::Draw()
 }
 
 
+}
+
+bool Boss::IsDead() const
+{
+	return hp <= 0;
 // 幻影攻撃を抽選して開始
 bool Boss::TryStartIllusion()
 {

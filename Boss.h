@@ -50,6 +50,8 @@ public:
 
     void StartIllusionDebug();
 
+	bool IsDead() const;
+
 private:
     // ボス本体の座標
     float x;
