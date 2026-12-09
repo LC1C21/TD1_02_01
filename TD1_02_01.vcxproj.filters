@@ -26,6 +26,18 @@
     <Filter Include="ヘッダーファイル\BossAttack">
       <UniqueIdentifier>{ebeed0bc-6591-4492-8255-69643c46ca1c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ヘッダーファイル\GameScne">
+      <UniqueIdentifier>{62089139-efe1-424e-8aef-23e556724035}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CPPファイル\GameScene">
+      <UniqueIdentifier>{6061ed3c-117b-4eeb-9079-0c319f865294}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\Player">
+      <UniqueIdentifier>{6d55a604-1b84-467c-8c37-99bf8149ed9b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CPPファイル\Player">
+      <UniqueIdentifier>{2e888305-458f-4dcb-a910-016326c36be5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="C:\KamataEngine\Adapter\Novice.cpp">
@@ -69,6 +81,33 @@
     </ClCompile>
     <ClCompile Include="Illusion.cpp">
       <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="Boss_Background.cpp">
+      <Filter>KamataEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="GameTitle.cpp">
+      <Filter>CPPファイル\GameScene</Filter>
+    </ClCompile>
+    <ClCompile Include="GameOver.cpp">
+      <Filter>CPPファイル\GameScene</Filter>
+    </ClCompile>
+    <ClCompile Include="GameClear.cpp">
+      <Filter>CPPファイル\GameScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Barrier.cpp">
+      <Filter>CPPファイル\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Energy.cpp">
+      <Filter>CPPファイル\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerHp.cpp">
+      <Filter>CPPファイル\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerMoveEffect.cpp">
+      <Filter>CPPファイル\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerBullet.cpp">
+      <Filter>CPPファイル\Player</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -191,6 +230,31 @@
     </ClInclude>
     <ClInclude Include="Illusion.h">
       <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="Boss_Background.h" />
+    <ClInclude Include="GameTitle.h">
+      <Filter>ヘッダーファイル\GameScne</Filter>
+    </ClInclude>
+    <ClInclude Include="GameClear.h">
+      <Filter>ヘッダーファイル\GameScne</Filter>
+    </ClInclude>
+    <ClInclude Include="GameOver.h">
+      <Filter>ヘッダーファイル\GameScne</Filter>
+    </ClInclude>
+    <ClInclude Include="Barrier.h">
+      <Filter>ヘッダーファイル\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Energy.h">
+      <Filter>ヘッダーファイル\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerHp.h">
+      <Filter>ヘッダーファイル\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerMoveEffect.h">
+      <Filter>ヘッダーファイル\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerBullet.h">
+      <Filter>ヘッダーファイル\Player</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

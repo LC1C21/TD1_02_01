@@ -187,12 +187,17 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Barrier.cpp" />
     <ClCompile Include="Boss.cpp" />
     <ClCompile Include="BossAttack.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="Boss_Background.cpp" />
     <ClCompile Include="C:\KamataEngine\Adapter\Novice.cpp" />
+    <ClCompile Include="Energy.cpp" />
+    <ClCompile Include="GameClear.cpp" />
+    <ClCompile Include="GameOver.cpp" />
+    <ClCompile Include="GameTitle.cpp" />
     <ClCompile Include="Illusion.cpp" />
     <ClCompile Include="Lezer.cpp" />
     <ClCompile Include="main.cpp" />
@@ -200,11 +205,15 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="MinionBullet.cpp" />
     <ClCompile Include="MinionManager.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerBullet.cpp" />
+    <ClCompile Include="PlayerHp.cpp" />
+    <ClCompile Include="PlayerMoveEffect.cpp" />
     <ClCompile Include="Rush.cpp" />
     <ClCompile Include="Wave.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\DirectXGame\3d\Camera.h" />
+    <ClInclude Include="Barrier.h" />
     <ClInclude Include="Boss.h" />
     <ClInclude Include="BossAttack.h" />
     <ClInclude Include="Bullet.h" />
@@ -236,12 +245,19 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="C:\KamataEngine\DirectXGame\input\Input.h" />
     <ClInclude Include="C:\KamataEngine\DirectXGame\scene\GameScene.h" />
     <ClInclude Include="C:\KamataEngine\Adapter\Novice.h" />
+    <ClInclude Include="Energy.h" />
+    <ClInclude Include="GameClear.h" />
+    <ClInclude Include="GameOver.h" />
+    <ClInclude Include="GameTitle.h" />
     <ClInclude Include="Illusion.h" />
     <ClInclude Include="Lezer.h" />
     <ClInclude Include="Minion.h" />
     <ClInclude Include="MinionBullet.h" />
     <ClInclude Include="MinionManager.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerBullet.h" />
+    <ClInclude Include="PlayerHp.h" />
+    <ClInclude Include="PlayerMoveEffect.h" />
     <ClInclude Include="Rush.h" />
     <ClInclude Include="Vector2.h" />
     <ClInclude Include="Wave.h" />
